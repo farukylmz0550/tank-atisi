@@ -20,31 +20,37 @@ Oyuncular sırayla tanklarını yönetir: aracı hareket ettirir, namlunun açı
 | ◉ Fizik Laboratuvarı | Oyun dışı serbest atış denemesi; yörünge ve grafiklerle fiziği inceler. |
 | 🧪 Sandbox | Tek tank, sınırsız yakıt ve mühimmat; sıra/raund yok. `R` haritayı yeniler. |
 
-Her modda 1–4 insan oyuncuya ek olarak botlar eklenebilir. Bot zorlukları: **Kolay** (yalnızca hareket), **Orta** (hareket ve mühimmat), **Zor** (akıllı nişan, hareket ve mühimmat).
+Botlar yalnızca **Klasik** modda kullanılabilir (takımlı, turnuva ve sandbox'ta bot yoktur). Her zorluktaki bot hareket eder, mühimmat seçer ve nişan alır; zorluk yalnızca nişan doğruluğunu değiştirir: **Kolay %15**, **Orta %45**, **Zor %75** isabet şansı.
 
 ## Mühimmat
 
 Sürtünmeli modda hız limiti merminin kütlesine göre değişir; sürtünmesiz modda ise tüm mermiler aynı rotayı izler.
 
-| Mühimmat | Kütle | Hasar | Etki alanı | Fiyat | Stok |
-| --- | --- | --- | --- | --- | --- |
-| Small | 1 | 20 | 28 | ücretsiz | ∞ |
-| Middle | 4 | 30 | 42 | 150 | 4 |
-| Large | 9 | 45 | 58 | 225 | 3 |
-| Sniper | 2 | 100 | 40 | 500 | 2 |
-| Cannon Ball | 16 | 40 | 48 | 200 | 3 |
-| Atomic | 25 | 1000 (dolaysız) | 50 | 1000 | 1 |
+| Mühimmat | Kütle | Hasar | Etki alanı | Krater | Fiyat | Stok |
+| --- | --- | --- | --- | --- | --- | --- |
+| Small | 1 | 20 | 28 | 24 | ücretsiz | ∞ |
+| Middle | 4 | 30 | 42 | 40 | 150 | 4 |
+| Large | 9 | 45 | 58 | 60 | 225 | 3 |
+| Sniper | 2 | 100 | 40 | 27 | 500 | 2 |
+| Cannon Ball | 16 | 40 | 48 | 55 | 200 | 3 |
+| Atomic | 25 | 1000 (dolaysız) | 50 | 110 | 1000 | 1 |
 
-Atomic mermisi isabet noktasında öldürücüdür; orta ve uzak mesafede sırasıyla 60 ve 50 hasar verir.
+Atomic mermisi isabet noktasında öldürücüdür; orta ve uzak mesafede sırasıyla 60 ve 50 hasar verir. **Krater**, merminin zeminde açtığı tahribatın yarıçapıdır ve her mühimmatın krateri farklı boyuttadır; tank isabetlerinde bu değerin %70'i uygulanır.
 
 ## Mağaza
 
 Sıranızdan önce veya sırasında mağazadan alışveriş yapabilirsiniz:
 
-- **Hedefleme** – Rakip tankı parlayan halka ile işaretler.
-- **Kalkan** – Bir sonraki isabetin hasarını azaltır.
-- **Tamir** – 30 can yeniler.
-- **Yakıt** – 12 yakıt doldurur.
+- **Hedefleme** (120) – Rakip tankı işaretler ve merminin izleyeceği yörüngeyi kesikli çizgiyle gösterir.
+- **Kalkan** (55) – Bir sonraki isabetin hasarını azaltır.
+- **Tamir** (45) – 30 can yeniler.
+- **Yakıt** (30) – 12 yakıt doldurur; yakıt birikiminde üst sınır yoktur.
+
+## Kaynaklar (yakıt ve mühimmat)
+
+- Raund arasında hayatta kalan oyuncunun yakıtı ve mühimmat stoğu aynen devam eder.
+- Elenen oyuncu yeni raunda en az başlangıç yakıtıyla (25) başlar; başlangıçtan fazla yakıtı varsa bu korunur.
+- Mühimmat birikimi hiçbir zaman sıfırlanmaz.
 
 ## Haritalar
 
