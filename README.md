@@ -1,0 +1,116 @@
+# Tank Atışı
+
+Tarayıcıda çalışan, sıra tabanlı, çok oyunculu bir tank düellosu ve fizik laboratuvarı. Tek bir HTML dosyasından oluşur; kurulum, derleme veya internet bağlantısı gerektirmez.
+
+## Oynanış
+
+Oyuncular sırayla tanklarını yönetir: aracı hareket ettirir, namlunun açısını ve atış hızını ayarlar, ardından mermiyi ateşler. Mermiler yerçekimi altında eğik atış izler; arazi yüksekliği ve harita yerçekimi isabeti doğrudan etkiler. Rakip tanka isabet ettirmek para kazandırır, canını azaltır. Canı sıfırlanan tank elenir ve raund biter.
+
+- Her raundu kazanan 1 puan alır; seçilen raund sayısı tamamlandığında en yüksek skorlu oyuncu maçı kazanır.
+- Beraberlikte ek raund oynanır.
+- Her başarılı isabet **+50 para** kazandırır; para mağazada harcanır.
+
+### Oyun modları
+
+| Mod | Açıklama |
+| --- | --- |
+| ⚑ Klasik | Herkes tek başına; son ayakta kalan (veya en çok puan toplayan) kazanır. |
+| ⚑ Takımlı (2'ye 2) | Oyuncular iki takıma ayrılır; takım skorları toplanır. |
+| ♛ Turnuva | Eleme usulü; yarı final ve final eşleşmeleri bir turnuva tablosunda gösterilir. |
+| ◉ Fizik Laboratuvarı | Oyun dışı serbest atış denemesi; yörünge ve grafiklerle fiziği inceler. |
+
+Her modda 1–4 insan oyuncuya ek olarak botlar eklenebilir. Bot zorlukları: **Kolay** (yalnızca hareket), **Orta** (hareket ve mühimmat), **Zor** (akıllı nişan, hareket ve mühimmat).
+
+## Mühimmat
+
+Sürtünmeli modda hız limiti merminin kütlesine göre değişir; sürtünmesiz modda ise tüm mermiler aynı rotayı izler.
+
+| Mühimmat | Kütle | Hasar | Etki alanı | Fiyat | Stok |
+| --- | --- | --- | --- | --- | --- |
+| Small | 1 | 20 | 28 | ücretsiz | ∞ |
+| Middle | 4 | 30 | 42 | 150 | 4 |
+| Large | 9 | 45 | 58 | 225 | 3 |
+| Sniper | 2 | 100 | 40 | 500 | 2 |
+| Cannon Ball | 16 | 40 | 48 | 200 | 3 |
+| Atomic | 25 | 1000 (dolaysız) | 50 | 1000 | 1 |
+
+Atomic mermisi isabet noktasında öldürücüdür; orta ve uzak mesafede sırasıyla 60 ve 50 hasar verir.
+
+## Mağaza
+
+Sıranızdan önce veya sırasında mağazadan alışveriş yapabilirsiniz:
+
+- **Hedefleme** – Rakip tankı parlayan halka ile işaretler.
+- **Kalkan** – Bir sonraki isabetin hasarını azaltır.
+- **Tamir** – 30 can yeniler.
+- **Yakıt** – 12 yakıt doldurur.
+
+## Haritalar
+
+Düz ve dağlık arazi türleri; çimen, kum, beton ve kar temalarının yanı sıra yerçekimi 2 m/s² olan **Ay yüzeyi** haritası vardır. Tema her raund rastgele seçilebilir ya da sabit bir temada kalınabilir.
+
+## Kontroller
+
+### Klavye
+
+| Tuş | İşlev |
+| --- | --- |
+| `A` / `D` | Tankı sola / sağa hareket ettir (yakıt harcar) |
+| `←` / `→` | Açıyı azalt / artır |
+| `↑` / `↓` | Atış hızını azalt / artır |
+| `Enter` | Ateş et |
+| `B` | Mağazayı aç |
+| `Esc` | Duraklat / kapat |
+
+### Dokunmatik
+
+Ekranın altındaki büyük düğmelerle hareket edin, açıyı ve hızı ayarlayın, eşya seçip kullanın, mağazayı açın ve ateş edin. Düğmelere basılı tutmak adımları tekrarlar. Telefonlar yatay modda oynanmalıdır.
+
+## Fizik Laboratuvarı
+
+Serbest atış denemeleri için ayrı bir sayfa:
+
+- Yerçekimi seçimi: **Dünya** (10 m/s²) veya **Ay** (2 m/s²).
+- Sürtünmeli (hız limiti) ve sürtünmesiz (ideal) modlar.
+- Small, Middle, Large, Sniper, Cannon Ball ve Atomic mühimmatları ile kütle karşılaştırması.
+- Yörüngenin yanında anlık grafikler: yükseklik–zaman, dikey hız–zaman ve sürat–konum.
+
+## Ayarlar
+
+Ana ses, müzik, ses efektleri, sessiz mod, parçacık yoğunluğu, ekran sarsıntısı ve koyu arayüz seçenekleri. Ayarlar yalnızca sayfa açıkken bellekte tutulur; sayfa yenilendiğinde sıfırlanır.
+
+## İstatistikler
+
+Maç sonunda oyuncu başına isabet, hasar, kazanç ve harcama, kazanılan raundlar gibi veriler tabloda gösterilir; en iyi değerler vurgulanır ve başarımlar (title) listelenir.
+
+## Çalıştırma
+
+`index.html` dosyasını modern bir tarayıcıda açmanız yeterlidir. Yerel sunucu gerekirse:
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000 adresinden açın
+```
+
+## Proje Yapısı
+
+| Yol | İçerik |
+| --- | --- |
+| `index.html` | Oyunun tamamı: HTML iskeleti, CSS ve JavaScript tek dosyada |
+| `AGENTS.md` | Geliştirme rehberi (yapı, stil ve commit kuralları) |
+
+Harici bağımlılık yoktur; tüm görseller (SVG/emoji), sesler ve grafikler dosyanın içindedir.
+
+## Geliştirme Notları
+
+- Tarz ve yapı kuralları için `AGENTS.md`'ye bakın: iki boşluk girinti, `camelCase` JS adları, kebab-case CSS sınıfları.
+- Değişiklikten sonra oyunu tarayıcıda yükleyip etkilenen oynanışı, klavye/dokunmatik kontrolleri, yeniden başlatmayı ve konsol hatalarını kontrol edin.
+- Görsel değişikliklerde dar/mobil ekran oranını da deneyin.
+
+## Tarayıcı Desteği
+
+Canvas, CSS grid ve modern JavaScript kullanır. Güncel Chrome, Firefox, Edge ve Safari sürümleriyle uyumludur.
+
+## Katkı
+
+Commit mesajları kısa ve emir kipiyle yazılmalıdır (örn. `Fix player movement at screen edge`). Pull request'lerde oyuncuya görünen değişiklik, yapılan manuel kontroller ve varsa ekran görüntüleri belirtilmelidir.
