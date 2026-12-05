@@ -18,6 +18,7 @@ Oyuncular sırayla tanklarını yönetir: aracı hareket ettirir, namlunun açı
 | ⚑ Takımlı (2'ye 2) | Oyuncular iki takıma ayrılır; takım skorları toplanır. |
 | ♛ Turnuva | Eleme usulü; yarı final ve final eşleşmeleri bir turnuva tablosunda gösterilir. |
 | ◉ Fizik Laboratuvarı | Oyun dışı serbest atış denemesi; yörünge ve grafiklerle fiziği inceler. |
+| 🧪 Sandbox | Tek tank, sınırsız yakıt ve mühimmat; sıra/raund yok. `R` haritayı yeniler. |
 
 Her modda 1–4 insan oyuncuya ek olarak botlar eklenebilir. Bot zorlukları: **Kolay** (yalnızca hareket), **Orta** (hareket ve mühimmat), **Zor** (akıllı nişan, hareket ve mühimmat).
 
@@ -61,6 +62,23 @@ Düz ve dağlık arazi türleri; çimen, kum, beton ve kar temalarının yanı s
 | `Enter` | Ateş et |
 | `B` | Mağazayı aç |
 | `Esc` | Duraklat / kapat |
+| `Shift`+`Esc` | Maçı anında bitir ve sonuç ekranını aç |
+| `R` | Sandbox'ta haritayı yeniden üret |
+
+Açı, -10° ile 200° arasında ayarlanabilir; göstergede 90° tam ortadır ve her iki yönde de simetrik olarak okunur (sol taraf -10…89, sağ taraf 89…-10).
+
+### Gamepad
+
+| Girdi | İşlev |
+| --- | --- |
+| Sol çubuk / D-pad yatay | Hareket |
+| Sol çubuk dikey / D-pad dikey | Açı |
+| Sağ çubuk | Açı (yatay) ve hız (dikey) |
+| A | Ateş |
+| B | Mağaza |
+| X | Seçili eşyayı kullan |
+| Y | Sandbox'ta haritayı yenile |
+| Start | Duraklat |
 
 ### Dokunmatik
 
@@ -73,7 +91,10 @@ Serbest atış denemeleri için ayrı bir sayfa:
 - Yerçekimi seçimi: **Dünya** (10 m/s²) veya **Ay** (2 m/s²).
 - Sürtünmeli (hız limiti) ve sürtünmesiz (ideal) modlar.
 - Small, Middle, Large, Sniper, Cannon Ball ve Atomic mühimmatları ile kütle karşılaştırması.
-- Yörüngenin yanında anlık grafikler: yükseklik–zaman, dikey hız–zaman ve sürat–konum.
+- Yörüngenin yanında anlık grafikler: yükseklik–zaman, dikey hız–zaman, sürat–konum ve enerji–zaman.
+- Kesikli çizgiyle ideal (sürtünmesiz) yörünge karşılaştırması; son atışlar soluk iz olarak saklanır.
+- Çıktı bileşenleri: namlu hızı, v₀x/v₀y, uçuş süresi, tepe noktası ve iniş hızı.
+- Canvas'a tıklayarak hedef işaretleyin; menzil farkı readout'ta gösterilir. "İzleri temizle" ile sıfırlayın.
 
 ## Ayarlar
 
