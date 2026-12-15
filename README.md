@@ -8,7 +8,8 @@ Oyuncular sırayla tanklarını yönetir: aracı hareket ettirir, namlunun açı
 
 - Her raundu kazanan 1 puan alır; seçilen raund sayısı tamamlandığında en yüksek skorlu oyuncu maçı kazanır.
 - Beraberlikte ek raund oynanır.
-- Her başarılı isabet **+50 para** kazandırır; para mağazada harcanır.
+- Rakibe isabet **+250 para** kazandırır; isabet ne kadar yakınsa o kadar çok gelir (taban **+50**). Rakibi elemek ayrıca **+500** prim verir. Para raund arasında sıfırlanmaz ve mağazada harcanır.
+- Tanklar birbirinin içinden geçebilir; çarpışma kısıtlaması yoktur.
 
 ### Oyun modları
 
@@ -20,7 +21,7 @@ Oyuncular sırayla tanklarını yönetir: aracı hareket ettirir, namlunun açı
 | ◉ Fizik Laboratuvarı | Oyun dışı serbest atış denemesi; yörünge ve grafiklerle fiziği inceler. |
 | 🧪 Sandbox | Tek tank, sınırsız yakıt ve mühimmat; sıra/raund yok. `R` haritayı yeniler. |
 
-Botlar yalnızca **Klasik** modda kullanılabilir (takımlı, turnuva ve sandbox'ta bot yoktur). Her zorluktaki bot hareket eder, mühimmat seçer ve nişan alır; zorluk yalnızca nişan doğruluğunu değiştirir: **Kolay %15**, **Orta %45**, **Zor %75** isabet şansı.
+Botlar yalnızca **Klasik** modda kullanılabilir (takımlı, turnuva ve sandbox'ta bot yoktur). Her zorluktaki bot hareket eder, mühimmat seçer ve nişan alır. Zorluk hem nişanı hem alışverişi belirler: **Kolay** en iyi atışını seçemez ve hiç alışveriş yapmaz, **Normal** ara sıra alışveriş yapar, **Zor** en isabetli atışı seçer ve sık alışveriş yapar.
 
 ## Mühimmat
 
@@ -29,22 +30,22 @@ Sürtünmeli modda hız limiti merminin kütlesine göre değişir; sürtünmesi
 | Mühimmat | Kütle | Hasar | Etki alanı | Krater | Fiyat | Stok |
 | --- | --- | --- | --- | --- | --- | --- |
 | Small | 1 | 20 | 28 | 24 | ücretsiz | ∞ |
-| Middle | 4 | 30 | 42 | 40 | 150 | 4 |
-| Large | 9 | 45 | 58 | 60 | 225 | 3 |
+| Medium | 4 | 30 | 42 | 40 | 50 | 4 |
+| Large | 9 | 45 | 58 | 60 | 200 | 3 |
 | Sniper | 2 | 100 | 40 | 27 | 500 | 2 |
-| Cannon Ball | 16 | 40 | 48 | 55 | 200 | 3 |
-| Atomic | 25 | 1000 (dolaysız) | 50 | 110 | 1000 | 1 |
+| Cannon Ball | 16 | 40 | 48 | 55 | 300 | 3 |
+| Atomic | 25 | 1000 (dolaysız) | 95 | 110 | 750 | 1 |
 
-Atomic mermisi isabet noktasında öldürücüdür; orta ve uzak mesafede sırasıyla 60 ve 50 hasar verir. **Krater**, merminin zeminde açtığı tahribatın yarıçapıdır ve her mühimmatın krateri farklı boyuttadır; tank isabetlerinde bu değerin %70'i uygulanır.
+Atomic mermisi geniş bir çevrede (55 birimlik öldürme yarıçapında) anında öldürür; o çemberin hemen dışında 80 birime kadar **70**, etki alanının kenarına doğru **45** hasar verir ve tam canlı bir tankı öldürmez, yalnızca süründürür. Sniper yalnız tam isabette tam hasar verir ve **kalkan onu da engeller**. **Krater**, merminin zeminde açtığı tahribatın yarıçapıdır ve her mühimmatın krateri farklı boyuttadır; tank isabetlerinde bu değerin %70'i uygulanır.
 
 ## Mağaza
 
 Sıranızdan önce veya sırasında mağazadan alışveriş yapabilirsiniz:
 
-- **Hedefleme** (120) – Rakip tankı işaretler ve merminin izleyeceği yörüngeyi kesikli çizgiyle gösterir.
-- **Kalkan** (55) – Bir sonraki isabetin hasarını azaltır.
-- **Tamir** (45) – 30 can yeniler.
-- **Yakıt** (30) – 12 yakıt doldurur; yakıt birikiminde üst sınır yoktur.
+- **Hedefleme** (200) – Rakip tankı işaretler ve merminin izleyeceği yörüngeyi kesikli çizgiyle gösterir.
+- **Kalkan** (150) – Bir sonraki isabetin hasarını azaltır; Sniper dahil tüm mermileri engeller.
+- **Tamir** (75) – 25 can yeniler; sınırsız kez alınabilir.
+- **Yakıt** (50) – 25 yakıt doldurur; yakıt birikiminde üst sınır yoktur.
 
 ## Kaynaklar (yakıt ve mühimmat)
 
@@ -54,7 +55,7 @@ Sıranızdan önce veya sırasında mağazadan alışveriş yapabilirsiniz:
 
 ## Haritalar
 
-Düz ve dağlık arazi türleri; çimen, kum, beton ve kar temalarının yanı sıra yerçekimi 2 m/s² olan **Ay yüzeyi** haritası vardır. Tema her raund rastgele seçilebilir ya da sabit bir temada kalınabilir.
+Düz ve dağlık arazi türleri; çimen, kum, beton ve kar temalarının yanı sıra yerçekimi 2 m/s² olan **Ay yüzeyi** haritası vardır. Tema her raund rastgele seçilebilir ya da sabit bir temada kalınabilir. Arazi, Tanks 2'deki gibi nokta kaydırmalı (fraktal) yöntemle üretilir; her harita için tanımlı yükseklik bandı içinde kalır, dağlar ekranın dışına taşmaz.
 
 ## Kontroller
 
@@ -96,7 +97,7 @@ Serbest atış denemeleri için ayrı bir sayfa:
 
 - Yerçekimi seçimi: **Dünya** (10 m/s²) veya **Ay** (2 m/s²).
 - Sürtünmeli (hız limiti) ve sürtünmesiz (ideal) modlar.
-- Small, Middle, Large, Sniper, Cannon Ball ve Atomic mühimmatları ile kütle karşılaştırması.
+- Small, Medium, Large, Sniper, Cannon Ball ve Atomic mühimmatları ile kütle karşılaştırması.
 - Yörüngenin yanında anlık grafikler: yükseklik–zaman, dikey hız–zaman, sürat–konum ve enerji–zaman.
 - Kesikli çizgiyle ideal (sürtünmesiz) yörünge karşılaştırması; son atışlar soluk iz olarak saklanır.
 - Çıktı bileşenleri: namlu hızı, v₀x/v₀y, uçuş süresi, tepe noktası ve iniş hızı.
